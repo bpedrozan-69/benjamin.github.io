@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Dev Roadmap</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: system-ui, sans-serif;
+    background: #0d0d14;
+    color: #e8e8f0;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7c6cf5;
+    margin-bottom: 2.5rem;
+  }
+
+  .roadmap {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .roadmap::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: #2a2a3a;
+  }
+
+  .phase {
+    display: flex;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+
+  .phase-dot {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    z-index: 1;
+  }
+
+  .card {
+    background: #16161f;
+    border: 1px solid #2a2a3a;
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    flex: 1;
+  }
+
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .card-sub {
+    font-size: 0.8rem;
+    color: #888899;
+    line-height: 1.5;
+    margin-bottom: 0.75rem;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .opt {
+    font-size: 0.72rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid transparent;
+    font-weight: 500;
+  }
+
+  /* Phase colors */
+  .p1 .phase-dot { background: #1e1a4a; color: #7c6cf5; border: 1px solid #3d3580; }
+  .p1 .opt       { background: #1e1a4a; color: #9d91f7; border-color: #3d3580; }
+
+  .p2 .phase-dot { background: #0f2a20; color: #3dba8a; border: 1px solid #1a5040; }
+  .p2 .opt       { background: #0f2a20; color: #3dba8a; border-color: #1a5040; }
+
+  .p3 .phase-dot { background: #2a1010; color: #e05555; border: 1px solid #5a2020; }
+  .p3 .opt       { background: #2a1010; color: #e07070; border-color: #5a2020; }
+
+  .p4 .phase-dot { background: #1f1a0d; color: #d4920a; border: 1px solid #4a3a10; }
+  .p4 .opt       { background: #1f1a0d; color: #d4a030; border-color: #4a3a10; }
+
+  .p5 .phase-dot { background: #1a0f2a; color: #b070f0; border: 1px solid #3d1f60; }
+  .p5 .opt       { background: #1a0f2a; color: #c090f5; border-color: #3d1f60; }
+
+  .phase-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #555566;
+    margin-bottom: 0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<h1>Game Dev Roadmap</h1>
+
+<div class="roadmap">
+
+  <div class="phase p1">
+    <div class="phase-dot">1</div>
+    <div class="card">
+      <div class="phase-label">Core loop</div>
+      <div class="card-title">Define the main objective</div>
+      <div class="card-sub">What does the player actually do? The loop that drives every other system.</div>
+      <div class="options">
+        <span class="opt">A — Resource miner</span>
+        <span class="opt">B — Delivery / rescue</span>
+        <span class="opt">C — Bounty hunter</span>
+        <span class="opt">D — Custom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p2">
+    <div class="phase-dot">2</div>
+    <div class="card">
+      <div class="phase-label">Economy & progression</div>
+      <div class="card-title">Ship upgrades & spending</div>
+      <div class="card-sub">What does earning points unlock? Defines the player's sense of growth.</div>
+      <div class="options">
+        <span class="opt">A — Stat upgrades</span>
+        <span class="opt">B — Active abilities</span>
+        <span class="opt">C — Cosmetics</span>
+        <span class="opt">D — Custom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p3">
+    <div class="phase-dot">3</div>
+    <div class="card">
+      <div class="phase-label">Combat & survival</div>
+      <div class="card-title">Dealing with the Hunter</div>
+      <div class="card-sub">How does the player respond to the main enemy? Sets the combat tone.</div>
+      <div class="options">
+        <span class="opt">A — Shoot lasers</span>
+        <span class="opt">B — Traps & EMPs</span>
+        <span class="opt">C — Environmental kills</span>
+        <span class="opt">D — Custom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p4">
+    <div class="phase-dot">4</div>
+    <div class="card">
+      <div class="phase-label">World building</div>
+      <div class="card-title">Deep space hazards</div>
+      <div class="card-sub">What fills the 20,000×20,000 map? Makes exploration feel alive.</div>
+      <div class="options">
+        <span class="opt">A — Asteroid fields</span>
+        <span class="opt">B — Wormholes</span>
+        <span class="opt">C — Alien traders</span>
+        <span class="opt">D — Custom</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase p5">
+    <div class="phase-dot">5</div>
+    <div class="card">
+      <div class="phase-label">Polish</div>
+      <div class="card-title">Visuals & feel</div>
+      <div class="card-sub">What makes flying satisfying? Can be layered in last — big impact, low risk.</div>
+      <div class="options">
+        <span class="opt">A — Screen shake</span>
+        <span class="opt">B — Ship trails</span>
+        <span class="opt">C — Debris & sparks</span>
+        <span class="opt">D — Custom</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
