@@ -1,203 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Dev Roadmap</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SoundLinking Guide</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://rsms.me/inter/inter.css">
 
-  body {
-    font-family: system-ui, sans-serif;
-    background: #0d0d14;
-    color: #e8e8f0;
-    min-height: 100vh;
-    padding: 2rem 1rem;
-  }
+  <style>
+    :root {
+      --bg:        #1a1f18;   /* dark green nearly black */
+      --surface:   #242920;   /* cards — dark moss green */
+      --surface-2: #2e3429;   /* inputs/highlights — one step lighter */
+      --line:      #3d4436;   /* borders — dark olive */
+      --text:      #edf0e4;   /* text — soft greenish white */
+      --muted:     #a8b09a;   /* secondary text — sage gray */
+      --accent:    #c8b84a;   /* ochre yellow — main action */
+      --accent-2:  #72b87a;   /* soft green — connect/success */
+      --danger:    #e06b5a;   /* terracotta red — skip/reject */
+      --radius:    16px;
+      --radius-sm: 10px;
+      --shadow:    0 8px 30px rgba(0,0,0,0.40);
+      --shadow-sm: 0 2px 10px rgba(0,0,0,0.28);
+    }
 
-  h1 {
-    text-align: center;
-    font-size: 1.3rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #7c6cf5;
-    margin-bottom: 2.5rem;
-  }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 2rem 1rem;
+      line-height: 1.5;
+    }
 
-  .roadmap {
-    max-width: 640px;
-    margin: 0 auto;
-    position: relative;
-  }
+    .guide {
+      max-width: 720px;
+      margin: 0 auto;
+    }
 
-  .roadmap::before {
-    content: '';
-    position: absolute;
-    left: 19px;
-    top: 0;
-    bottom: 0;
-    width: 1px;
-    background: #2a2a3a;
-  }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+    }
 
-  .phase {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 1.5rem;
-    position: relative;
-  }
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      margin-bottom: 3.5rem;
+      padding: 2rem 1rem;
+      background: linear-gradient(180deg, var(--surface) 0%, rgba(36, 41, 32, 0) 100%);
+      border-radius: var(--radius);
+      border-top: 1px solid var(--line);
+    }
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--muted);
+      margin: 0;
+    }
 
-  .phase-dot {
-    width: 39px;
-    height: 39px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 700;
-    z-index: 1;
-  }
+    /* Section Labels */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
 
-  .card {
-    background: #16161f;
-    border: 1px solid #2a2a3a;
-    border-radius: 10px;
-    padding: 1rem 1.1rem;
-    flex: 1;
-  }
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 3.5rem;
+    }
+    .step {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .step:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-2);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .step h3 {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+    .step p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
 
-  .card-title {
-    font-size: 0.95rem;
-    font-weight: 600;
-    margin-bottom: 0.3rem;
-  }
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 3.5rem;
+    }
+    .feat {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+    }
+    .feat-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      color: var(--accent);
+      background: var(--surface-2);
+      padding: 8px;
+      border-radius: var(--radius-sm);
+    }
+    .feat-body h4 {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .feat-body p {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+    }
 
-  .card-sub {
-    font-size: 0.8rem;
-    color: #888899;
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-  }
+    /* Chippy Tea AI Banner */
+    .chippy {
+      border-left: 4px solid var(--accent);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem;
+      margin-bottom: 3.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .chippy h4 {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+    }
+    .chippy h4 i {
+      font-size: 18px;
+      margin-right: 8px;
+    }
+    .chippy p {
+      font-size: 14px;
+      color: var(--text);
+      margin: 0;
+    }
+    .chippy strong {
+      color: var(--accent);
+      background: rgba(200, 184, 74, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
 
-  .options {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .opt {
-    font-size: 0.72rem;
-    padding: 3px 10px;
-    border-radius: 20px;
-    border: 1px solid transparent;
-    font-weight: 500;
-  }
-
-  /* Phase colors */
-  .p1 .phase-dot { background: #1e1a4a; color: #7c6cf5; border: 1px solid #3d3580; }
-  .p1 .opt       { background: #1e1a4a; color: #9d91f7; border-color: #3d3580; }
-
-  .p2 .phase-dot { background: #0f2a20; color: #3dba8a; border: 1px solid #1a5040; }
-  .p2 .opt       { background: #0f2a20; color: #3dba8a; border-color: #1a5040; }
-
-  .p3 .phase-dot { background: #2a1010; color: #e05555; border: 1px solid #5a2020; }
-  .p3 .opt       { background: #2a1010; color: #e07070; border-color: #5a2020; }
-
-  .p4 .phase-dot { background: #1f1a0d; color: #d4920a; border: 1px solid #4a3a10; }
-  .p4 .opt       { background: #1f1a0d; color: #d4a030; border-color: #4a3a10; }
-
-  .p5 .phase-dot { background: #1a0f2a; color: #b070f0; border: 1px solid #3d1f60; }
-  .p5 .opt       { background: #1a0f2a; color: #c090f5; border-color: #3d1f60; }
-
-  .phase-label {
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #555566;
-    margin-bottom: 0.4rem;
-  }
-</style>
+    /* Tips Section */
+    .tips {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .tip {
+      font-size: 13.5px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .tip i {
+      flex-shrink: 0;
+      color: var(--accent-2);
+      font-size: 18px;
+    }
+  </style>
 </head>
 <body>
 
-<h1>Game Dev Roadmap</h1>
+<div class="guide">
+  <h2 class="sr-only">SoundLinking — how to use this app</h2>
 
-<div class="roadmap">
+  <div class="hero">
+    <h1>SoundLinking — quick guide</h1>
+    <p>A social app for music lovers. Connect with people who share your taste.</p>
+  </div>
 
-  <div class="phase p1">
-    <div class="phase-dot">1</div>
-    <div class="card">
-      <div class="phase-label">Core loop</div>
-      <div class="card-title">Define the main objective</div>
-      <div class="card-sub">What does the player actually do? The loop that drives every other system.</div>
-      <div class="options">
-        <span class="opt">A — Resource miner</span>
-        <span class="opt">B — Delivery / rescue</span>
-        <span class="opt">C — Bounty hunter</span>
+  <p class="section-label">Get started in 3 steps</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num" style="background: rgba(200,184,74,0.15); color: var(--accent);">1</div>
+      <h3>Create a profile</h3>
+      <p>Register with your email, pick 10–20 top artists, and add a bio and location.</p>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background: rgba(114,184,122,0.15); color: var(--accent-2);">2</div>
+      <h3>Swipe or match</h3>
+      <p>Browse people with overlapping taste. Swipe right to connect, left to skip.</p>
+    </div>
+    <div class="step">
+      <div class="step-num" style="background: rgba(224,107,90,0.15); color: var(--danger);">3</div>
+      <h3>Chat with connections</h3>
+      <p>Once someone accepts your request, open a real-time chat and start talking music.</p>
+    </div>
+  </div>
+
+  <p class="section-label">Features</p>
+  <div class="features">
+    <div class="feat">
+      <i class="ti ti-user feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Profile</h4>
+        <p>Edit your artists, bio, location, and link your Spotify, Apple Music, or RateYourMusic.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <i class="ti ti-hand-click feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Swipe</h4>
+        <p>Card-by-card discovery. Swipe on screen or tap Skip / Connect. Mutual connects become chats.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <i class="ti ti-adjustments feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Match</h4>
+        <p>See everyone in your country who shares at least 3 genres with you, sorted by overlap.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <i class="ti ti-messages feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Chat</h4>
+        <p>Real-time messaging with each connected user. Messages load instantly via WebSocket.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <i class="ti ti-users feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Connections</h4>
+        <p>Accept or reject incoming requests, track outgoing ones, and see your full connected list.</p>
+      </div>
+    </div>
+    <div class="feat">
+      <i class="ti ti-trending-up feat-icon" aria-hidden="true"></i>
+      <div class="feat-body">
+        <h4>Home feed</h4>
+        <p>Shows the top 10 most-picked artists across all SoundLinking users.</p>
       </div>
     </div>
   </div>
 
-  <div class="phase p2">
-    <div class="phase-dot">2</div>
-    <div class="card">
-      <div class="phase-label">Economy & progression</div>
-      <div class="card-title">Ship upgrades & spending</div>
-      <div class="card-sub">What does earning points unlock? Defines the player's sense of growth.</div>
-      <div class="options">
-        <span class="opt">A — Stat upgrades</span>
-        <span class="opt">B — Active abilities</span>
-        <span class="opt">C — Cosmetics</span>
-      </div>
-    </div>
+  <div class="chippy">
+    <h4><i class="ti ti-music" aria-hidden="true"></i>Chippy Tea — AI recommendations</h4>
+    <p>Tap the floating <strong>🎵</strong> button (bottom-right on every page) to get 4 new artist picks based on your list. You can add any pick directly to your profile from the panel.</p>
   </div>
 
-  <div class="phase p3">
-    <div class="phase-dot">3</div>
-    <div class="card">
-      <div class="phase-label">Combat & survival</div>
-      <div class="card-title">Dealing with the Hunter</div>
-      <div class="card-sub">How does the player respond to the main enemy? Sets the combat tone.</div>
-      <div class="options">
-        <span class="opt">A — Shoot lasers</span>
-        <span class="opt">B — Traps & EMPs</span>
-        <span class="opt">C — Environmental kills</span>
-      </div>
-    </div>
+  <p class="section-label">Good to know</p>
+  <div class="tips">
+    <div class="tip"><i class="ti ti-map-pin" aria-hidden="true"></i><div>Matches only show people in the same country as you.</div></div>
+    <div class="tip"><i class="ti ti-list-numbers" aria-hidden="true"></i><div>You need 10 artists minimum — max 20. Keep them accurate for better matches.</div></div>
+    <div class="tip"><i class="ti ti-arrows-left-right" aria-hidden="true"></i><div>A match becomes a chat only when both sides swipe Connect.</div></div>
+    <div class="tip"><i class="ti ti-tag" aria-hidden="true"></i><div>Genres are detected automatically from your artists via Last.fm — no manual input needed.</div></div>
+    <div class="tip"><i class="ti ti-lock" aria-hidden="true"></i><div>You must be 18 or older to register.</div></div>
+    <div class="tip"><i class="ti ti-message-circle" aria-hidden="true"></i><div>Chats keep the last 20 messages — older ones roll off automatically.</div></div>
   </div>
-
-  <div class="phase p4">
-    <div class="phase-dot">4</div>
-    <div class="card">
-      <div class="phase-label">World building</div>
-      <div class="card-title">Deep space hazards</div>
-      <div class="card-sub">What fills the 20,000×20,000 map? Makes exploration feel alive.</div>
-      <div class="options">
-        <span class="opt">A — Asteroid fields</span>
-        <span class="opt">B — Wormholes</span>
-        <span class="opt">C — Alien traders</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="phase p5">
-    <div class="phase-dot">5</div>
-    <div class="card">
-      <div class="phase-label">Polish</div>
-      <div class="card-title">Visuals & feel</div>
-      <div class="card-sub">What makes flying satisfying? Can be layered in last — big impact, low risk.</div>
-      <div class="options">
-        <span class="opt">A — Screen shake</span>
-        <span class="opt">B — Ship trails</span>
-        <span class="opt">C — Debris & sparks</span>
-      </div>
-    </div>
-  </div>
-
 </div>
 
 </body>
